@@ -1,0 +1,24 @@
+name: LC File Bridge IPA
+on:
+  push:
+    branches: [lc-file-bridge-v1]
+    paths:
+      - "LCFileBridge/**"
+      - ".github/workflows/lc-file-bridge.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned arm64 IPA
+        run: bash LCFileBridge/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LCFileBridge-1.0-unsigned
+          path: LCFileBridge/LCFileBridge-1.0-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
